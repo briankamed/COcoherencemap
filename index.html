@@ -110,6 +110,7 @@ svg.conn{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;ov
   <section class="view" id="v-courses"></section>
   <section class="view" id="v-coh"></section>
   <section class="view" id="v-about"></section>
+  <section class="view" id="v-cards"></section>
 </main>
 <div id="scrim"></div>
 <aside id="drawer" role="dialog" aria-label="Standard details"></aside>
@@ -164,7 +165,7 @@ function chips(s,{filterable=false}={}){
 }
 
 /* ---------- routing ---------- */
-const VIEWS=[['search','Search'],['map','Map'],['words','Word web'],['courses','Courses'],['coh','Builds-on'],['about','About']];
+const VIEWS=[['search','Search'],['map','Map'],['words','Word web'],['courses','Courses'],['coh','Builds-on'],['about','About'],['cards','Cards']];
 const nav=$('#nav');VIEWS.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=id;b.onclick=()=>go(id);nav.appendChild(b)});
 let CUR=null;const INIT={};
 function go(v,arg){
@@ -659,6 +660,15 @@ RENDER.about=()=>{
   <h3>Known issues</h3>
   <ul><li>HS.19.5 reads "multiplis" in the source. It is kept verbatim.</li><li>The source file name says "912draft" while the header says "Final Recommendations, April 2026".</li><li>The CDE draft has no Statistics-pathway standards in HS.1–5 or HS.15–19. Statistics-course tags here therefore also draw on Foundational standards.</li><li>AP course tags are based on general course content and should be checked against College Board frameworks.</li></ul>
   <h3>Reading list</h3><p class="small">NCTM (2018) Catalyzing Change in High School Mathematics · NCTM (2024) High School Mathematics: Reimagined, Revitalized, and Relevant · Achieve the Core Coherence Map · Learning Commons Knowledge Graph (inspiration only) · Oregon Standards with Guidance · Utah Core Guides.</p></div>`};
+
+/* ---------- CARDS (printable PDF download) ---------- */
+RENDER.cards=()=>{
+  $('#v-cards').innerHTML=`<div class="pad"><h2 style="margin-top:0">Printable standards cards</h2>
+  <p>A PDF deck of all 147 high school math standards, one card per standard, for printing and cutting out. Each card shows the standard code, cluster, full text, and its domain, process and pathway labels. The deck also includes crosscutting-concept cards and course cards for sorting and discussion activities.</p>
+  <p><a class="btn pri" href="Colorado_HS_Math_Standards_Printable_Cards.pdf" download style="display:inline-block;text-decoration:none">Download the cards (PDF, 21 pages)</a></p>
+  <ul class="small"><li>8 cards per page on US Letter. Print at 100% ("Actual size") and cut along the dashed lines.</li>
+  <li>Card header color shows the cluster (HS.1–HS.19).</li>
+  <li>Source: Colorado Academic Standards: Mathematics, Final Recommendations, April 2026. Not CDE-approved material.</li></ul></div>`};
 
 /* ---------- edit mode + toolbar ---------- */
 const tb=$('#toolbar');
